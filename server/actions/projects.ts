@@ -182,3 +182,16 @@ export async function getProjectBids(projectId: string) {
     .order("total_price", { ascending: true });
   return data ?? [];
 }
+
+export async function getHomeownerConversations() {
+  if (isDemoMode()) return demoRepo.demoGetHomeownerConversations();
+  const supabase = await createServerSupabaseClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+  const { data } = await supabase
+    .from("conversations")
+    .select("*")
+    .eq("homeowner_id", user.id)
+    .order("last_message_at", { ascending: false });
+  return data ?? [];
+}

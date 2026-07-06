@@ -1,2 +1,28 @@
-import StubPage from "@/components/dashboard/stub-page";
-export default function Page() { return <StubPage title="Settings" />; }
+import { requireRole } from "@/lib/auth/server";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+export default async function SupplierSettingsPage() {
+  const { profile } = await requireRole(["supplier"]);
+
+  return (
+    <div className="space-y-6">
+      <h1 className="text-2xl font-bold">Settings</h1>
+      <Card>
+        <CardHeader><CardTitle>Account</CardTitle></CardHeader>
+        <CardContent className="space-y-1 text-sm">
+          <p>{profile.full_name}</p>
+          <p className="text-pa-text-sec">{profile.email}</p>
+          <p className="text-pa-text-sec">{profile.phone ?? "No phone on file"}</p>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader><CardTitle>Notifications</CardTitle></CardHeader>
+        <CardContent className="space-y-2 text-sm text-pa-text-sec">
+          <p>New RFQ invitations from contractors</p>
+          <p>PO confirmations and delivery scheduling</p>
+          <p>Invoice payment status updates</p>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

@@ -4,14 +4,11 @@ import { MarketingNav, MarketingFooter } from "@/components/layout/marketing";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { getDirectoryContractors } from "@/server/actions/procurement";
 
-const PLACEHOLDER_CONTRACTORS = [
-  { name: "Summit Build Co.", area: "Denver, CO", specialty: "Kitchen & bath remodels", rating: "4.9" },
-  { name: "Oakline Construction", area: "Austin, TX", specialty: "Custom homes", rating: "4.8" },
-  { name: "Harbor Renovations", area: "Seattle, WA", specialty: "Whole-home renovations", rating: "4.7" },
-];
+export default async function ContractorsPage() {
+  const contractors = await getDirectoryContractors();
 
-export default function ContractorsPage() {
   return (
     <div className="min-h-screen bg-pa-bg">
       <MarketingNav />
@@ -20,7 +17,7 @@ export default function ContractorsPage() {
         <div className="max-w-2xl">
           <h1 className="text-4xl font-bold tracking-tight text-pa-text md:text-5xl">Contractor directory</h1>
           <p className="mt-4 text-lg text-pa-text-sec">
-            Browse verified residential contractors by service area and specialty. Full search and filters coming soon.
+            Browse verified residential contractors by service area and specialty.
           </p>
         </div>
       </section>
@@ -28,16 +25,18 @@ export default function ContractorsPage() {
       <section className="bg-pa-surface-0 py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-2xl font-bold text-pa-text">Featured contractors</h2>
-          <p className="mt-2 text-pa-text-sec">Sample listings — connect with real profiles after launch.</p>
+          <p className="mt-2 text-pa-text-sec">{contractors.length} verified contractors in Central Texas</p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {PLACEHOLDER_CONTRACTORS.map((contractor) => (
-              <Card key={contractor.name}>
+            {contractors.map((contractor) => (
+              <Card key={contractor.id}>
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <Hammer className="h-8 w-8 text-pa-warm" />
-                    <Badge variant="success">Verified</Badge>
+                    <Badge variant={contractor.verification_status === "verified" ? "success" : "default"}>
+                      {contractor.verification_status}
+                    </Badge>
                   </div>
-                  <CardTitle className="text-lg">{contractor.name}</CardTitle>
+                  <CardTitle className="text-lg">{contractor.company_name}</CardTitle>
                   <CardDescription className="flex items-center gap-1">
                     <MapPin className="h-3.5 w-3.5" /> {contractor.area}
                   </CardDescription>
@@ -45,8 +44,11 @@ export default function ContractorsPage() {
                 <CardContent className="space-y-2 text-sm text-pa-text-sec">
                   <p>{contractor.specialty}</p>
                   <p className="flex items-center gap-1">
-                    <Star className="h-4 w-4 fill-pa-warm text-pa-warm" /> {contractor.rating} rating
+                    <Star className="h-4 w-4 fill-pa-warm text-pa-warm" /> {contractor.average_rating} · {contractor.review_count} reviews
                   </p>
+                  {contractor.years_in_business && (
+                    <p>{contractor.years_in_business} years in business · License {contractor.license_number}</p>
+                  )}
                 </CardContent>
               </Card>
             ))}

@@ -1,17 +1,14 @@
 import Link from "next/link";
-import { MapPin, Package, Truck } from "lucide-react";
+import { MapPin, Package, Star, Truck } from "lucide-react";
 import { MarketingNav, MarketingFooter } from "@/components/layout/marketing";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { getDirectorySuppliers } from "@/server/actions/procurement";
 
-const PLACEHOLDER_SUPPLIERS = [
-  { name: "Pacific Lumber Supply", area: "Portland, OR", categories: "Lumber, framing, decking", delivery: "50 mi radius" },
-  { name: "Metro Tile & Stone", area: "Chicago, IL", categories: "Tile, stone, grout", delivery: "Regional" },
-  { name: "Coastal Fixtures Co.", area: "Miami, FL", categories: "Plumbing, lighting, hardware", delivery: "Statewide" },
-];
+export default async function SuppliersPage() {
+  const suppliers = await getDirectorySuppliers();
 
-export default function SuppliersPage() {
   return (
     <div className="min-h-screen bg-pa-bg">
       <MarketingNav />
@@ -20,7 +17,7 @@ export default function SuppliersPage() {
         <div className="max-w-2xl">
           <h1 className="text-4xl font-bold tracking-tight text-pa-text md:text-5xl">Supplier directory</h1>
           <p className="mt-4 text-lg text-pa-text-sec">
-            Find material suppliers serving residential projects in your area. Full catalog search coming soon.
+            Find material suppliers serving residential projects in your area.
           </p>
         </div>
       </section>
@@ -28,25 +25,32 @@ export default function SuppliersPage() {
       <section className="bg-pa-surface-0 py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-2xl font-bold text-pa-text">Featured suppliers</h2>
-          <p className="mt-2 text-pa-text-sec">Sample listings — connect with real vendors after launch.</p>
+          <p className="mt-2 text-pa-text-sec">{suppliers.length} active suppliers serving Texas contractors</p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {PLACEHOLDER_SUPPLIERS.map((supplier) => (
-              <Card key={supplier.name}>
+            {suppliers.map((supplier) => (
+              <Card key={supplier.id}>
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <Package className="h-8 w-8 text-pa-info" />
-                    <Badge variant="accent">Active</Badge>
+                    <Badge variant={supplier.verification_status === "verified" ? "success" : "default"}>
+                      {supplier.verification_status}
+                    </Badge>
                   </div>
-                  <CardTitle className="text-lg">{supplier.name}</CardTitle>
+                  <CardTitle className="text-lg">{supplier.company_name}</CardTitle>
                   <CardDescription className="flex items-center gap-1">
                     <MapPin className="h-3.5 w-3.5" /> {supplier.area}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-2 text-sm text-pa-text-sec">
-                  <p>{supplier.categories}</p>
+                  <p>{supplier.specialty}</p>
                   <p className="flex items-center gap-1">
-                    <Truck className="h-4 w-4" /> {supplier.delivery}
+                    <Star className="h-4 w-4 fill-pa-warm text-pa-warm" /> {supplier.average_rating} · {supplier.review_count} reviews
                   </p>
+                  {supplier.delivery_radius_miles && (
+                    <p className="flex items-center gap-1">
+                      <Truck className="h-4 w-4" /> {supplier.delivery_radius_miles} mi delivery radius
+                    </p>
+                  )}
                 </CardContent>
               </Card>
             ))}

@@ -1,4 +1,6 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { isDemoMode } from "@/lib/demo/config";
+import { demoGetAdminTableData } from "@/lib/demo/repository";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/states";
 
@@ -9,8 +11,17 @@ interface AdminTablePageProps {
 }
 
 export async function AdminTablePage({ title, table, columns }: AdminTablePageProps) {
-  const supabase = await createServerSupabaseClient();
-  const { data, error } = await supabase.from(table).select("*").order("created_at", { ascending: false }).limit(50);
+  let data: Record<string, unknown>[] | null = null;
+  let error: { message: string } | null = null;
+
+  if (isDemoMode()) {
+    data = await demoGetAdminTableData(table);
+  } else {
+    const supabase = await createServerSupabaseClient();
+    const result = await supabase.from(table).select("*").order("created_at", { ascending: false }).limit(50);
+    data = result.data;
+    error = result.error;
+  }
 
   return (
     <div className="space-y-6">
@@ -32,7 +43,11 @@ export async function AdminTablePage({ title, table, columns }: AdminTablePagePr
                 <tr key={String(row.id)} className="border-b border-pa-border">
                   {columns.map((c) => (
                     <td key={c.key} className="p-4">
-                      {c.key === "status" ? <Badge>{String(row[c.key] ?? "—")}</Badge> : String(row[c.key] ?? "—").slice(0, 80)}
+                      {c.key === "status" || c.key === "verification_status" ? (
+                        <Badge>{String(row[c.key] ?? "—")}</Badge>
+                      ) : (
+                        String(row[c.key] ?? "—").slice(0, 80)
+                      )}
                     </td>
                   ))}
                 </tr>

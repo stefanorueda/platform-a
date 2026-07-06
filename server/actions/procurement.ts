@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { isDemoMode } from "@/lib/demo/config";
-import { DEMO_IDS, demoBids } from "@/lib/demo/fixtures";
+import { DEMO_IDS } from "@/lib/demo/fixtures";
 import * as demoRepo from "@/lib/demo/repository";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createAuditLog, createNotification } from "@/server/services/audit";
@@ -349,7 +349,7 @@ export async function getSiteProofLeads() {
 
 export async function getBidById(bidId: string) {
   if (isDemoMode()) {
-    return demoBids.find((b) => b.id === bidId) ?? null;
+    return demoRepo.demoGetBidById(bidId);
   }
   const supabase = await createServerSupabaseClient();
   const { data } = await supabase
@@ -386,5 +386,144 @@ export async function getContractorRfqs() {
     .select("*, supplier_quotes(count)")
     .eq("contractor_id", user.id)
     .order("created_at", { ascending: false });
+  return data ?? [];
+}
+
+export async function getContractorDeliveries() {
+  if (isDemoMode()) return demoRepo.demoGetContractorDeliveries();
+  const supabase = await createServerSupabaseClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+  const { data } = await supabase
+    .from("deliveries")
+    .select("*, purchase_orders(po_number, projects(title)), supplier:supplier_id(full_name)")
+    .eq("contractor_id", user.id)
+    .order("created_at", { ascending: false });
+  return data ?? [];
+}
+
+export async function getSupplierDeliveries() {
+  if (isDemoMode()) return demoRepo.demoGetSupplierDeliveries();
+  const supabase = await createServerSupabaseClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+  const { data } = await supabase
+    .from("deliveries")
+    .select("*, purchase_orders(po_number, projects(title))")
+    .eq("supplier_id", user.id)
+    .order("created_at", { ascending: false });
+  return data ?? [];
+}
+
+export async function getContractorInvoices() {
+  if (isDemoMode()) return demoRepo.demoGetContractorInvoices();
+  const supabase = await createServerSupabaseClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+  const { data } = await supabase
+    .from("invoices")
+    .select("*, purchase_orders(po_number, projects(title)), supplier:supplier_id(full_name)")
+    .eq("contractor_id", user.id)
+    .order("created_at", { ascending: false });
+  return data ?? [];
+}
+
+export async function getSupplierQuotes() {
+  if (isDemoMode()) return demoRepo.demoGetSupplierQuotes();
+  const supabase = await createServerSupabaseClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+  const { data } = await supabase
+    .from("supplier_quotes")
+    .select("*, rfqs(title, projects(title))")
+    .eq("supplier_id", user.id)
+    .order("updated_at", { ascending: false });
+  return data ?? [];
+}
+
+export async function getQuoteById(quoteId: string) {
+  if (isDemoMode()) return demoRepo.demoGetQuoteById(quoteId);
+  const supabase = await createServerSupabaseClient();
+  const { data } = await supabase
+    .from("supplier_quotes")
+    .select("*, rfqs(title, projects(title)), supplier_quote_line_items(*)")
+    .eq("id", quoteId)
+    .single();
+  return data;
+}
+
+export async function getSupplierPurchaseOrders() {
+  if (isDemoMode()) return demoRepo.demoGetSupplierPurchaseOrders();
+  const supabase = await createServerSupabaseClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+  const { data } = await supabase
+    .from("purchase_orders")
+    .select("*, projects(title)")
+    .eq("supplier_id", user.id)
+    .order("created_at", { ascending: false });
+  return data ?? [];
+}
+
+export async function getSupplierCatalog() {
+  if (isDemoMode()) return demoRepo.demoGetSupplierCatalog();
+  const supabase = await createServerSupabaseClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+  const { data } = await supabase
+    .from("catalog_items")
+    .select("*")
+    .eq("supplier_id", user.id)
+    .order("item_name");
+  return data ?? [];
+}
+
+export async function getContractorProfile() {
+  if (isDemoMode()) return demoRepo.demoGetContractorProfile();
+  const supabase = await createServerSupabaseClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return null;
+  const { data } = await supabase
+    .from("contractor_profiles")
+    .select("*")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  return data;
+}
+
+export async function getSupplierProfile() {
+  if (isDemoMode()) return demoRepo.demoGetSupplierProfile();
+  const supabase = await createServerSupabaseClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return null;
+  const { data } = await supabase
+    .from("supplier_profiles")
+    .select("*")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  return data;
+}
+
+export async function getDirectoryContractors() {
+  if (isDemoMode()) return demoRepo.demoGetDirectoryContractors();
+  const supabase = await createServerSupabaseClient();
+  const { data } = await supabase
+    .from("contractor_profiles")
+    .select("*")
+    .eq("verification_status", "verified")
+    .order("average_rating", { ascending: false })
+    .limit(12);
+  return data ?? [];
+}
+
+export async function getDirectorySuppliers() {
+  if (isDemoMode()) return demoRepo.demoGetDirectorySuppliers();
+  const supabase = await createServerSupabaseClient();
+  const { data } = await supabase
+    .from("supplier_profiles")
+    .select("*")
+    .eq("verification_status", "verified")
+    .order("average_rating", { ascending: false })
+    .limit(12);
   return data ?? [];
 }
