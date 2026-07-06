@@ -30,17 +30,21 @@ export default function SiteProofPage() {
       <MarketingNav />
 
       <section className="relative overflow-hidden">
-        <Image
-          src={SITEPROOF_HERO}
-          alt="Active construction site"
-          fill
-          className="object-cover"
-          priority
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-pa-bg/90 via-pa-bg/70 to-pa-accent-muted/30" />
+        <div className="absolute inset-0 scale-105">
+          <Image
+            src={SITEPROOF_HERO}
+            alt=""
+            fill
+            className="object-cover blur-[3px]"
+            priority
+            sizes="100vw"
+            aria-hidden
+          />
+        </div>
+        <div className="absolute inset-0 bg-pa-bg/70 backdrop-blur-md" />
+        <div className="absolute inset-0 bg-gradient-to-r from-pa-bg/95 via-pa-bg/88 to-pa-bg/75" />
         <div className="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl rounded-3xl border border-pa-border/50 bg-pa-card/85 p-8 shadow-pa-lg backdrop-blur-sm md:p-10">
             <p className="mb-4 text-sm font-medium text-pa-accent">Sister product</p>
             <h1 className="text-4xl font-bold tracking-tight text-pa-text md:text-5xl">
               BidProof hands off to SiteProof

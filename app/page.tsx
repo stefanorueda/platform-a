@@ -13,17 +13,21 @@ export default function HomePage() {
 
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <Image
-          src={HERO_IMAGE}
-          alt="Modern residential home renovation"
-          fill
-          className="object-cover"
-          priority
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-pa-bg/90 via-pa-bg/75 to-pa-accent-muted/40" />
+        <div className="absolute inset-0 scale-105">
+          <Image
+            src={HERO_IMAGE}
+            alt=""
+            fill
+            className="object-cover blur-[3px]"
+            priority
+            sizes="100vw"
+            aria-hidden
+          />
+        </div>
+        <div className="absolute inset-0 bg-pa-bg/70 backdrop-blur-md" />
+        <div className="absolute inset-0 bg-gradient-to-r from-pa-bg/95 via-pa-bg/88 to-pa-bg/75" />
         <div className="relative mx-auto max-w-6xl px-4 py-20 md:py-28">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl rounded-3xl border border-pa-border/50 bg-pa-card/85 p-8 shadow-pa-lg backdrop-blur-sm md:p-10">
             <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-pa-card px-3 py-1 text-xs font-medium text-pa-accent shadow-pa">
               <Sparkles className="h-3.5 w-3.5" /> Residential construction marketplace
             </p>
