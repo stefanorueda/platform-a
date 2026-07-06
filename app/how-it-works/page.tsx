@@ -34,7 +34,7 @@ export default function HowItWorksPage() {
 
       <section className="mx-auto max-w-6xl px-4 py-16 md:py-24">
         <div className="max-w-2xl">
-          <h1 className="text-4xl font-bold tracking-tight text-pa-text md:text-5xl">How Platform A works</h1>
+          <h1 className="text-4xl font-bold tracking-tight text-pa-text md:text-5xl">How BidProof works</h1>
           <p className="mt-4 text-lg text-pa-text-sec">
             From project idea to construction operations — a clear path for homeowners, contractors, and suppliers.
           </p>

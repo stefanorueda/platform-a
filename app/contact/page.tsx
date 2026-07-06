@@ -15,7 +15,7 @@ export default function ContactPage() {
         <div className="max-w-2xl">
           <h1 className="text-4xl font-bold tracking-tight text-pa-text md:text-5xl">Contact us</h1>
           <p className="mt-4 text-lg text-pa-text-sec">
-            Questions about Platform A, pricing, or partnerships? We&apos;d love to hear from you.
+            Questions about BidProof, pricing, or partnerships? We&apos;d love to hear from you.
           </p>
         </div>
       </section>
@@ -24,7 +24,7 @@ export default function ContactPage() {
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="space-y-4">
             {[
-              { icon: Mail, label: "Email", value: "hello@platforma.com" },
+              { icon: Mail, label: "Email", value: "hello@bidproof.com" },
               { icon: Phone, label: "Phone", value: "(555) 123-4567" },
               { icon: MapPin, label: "Office", value: "Denver, CO" },
             ].map((item) => (

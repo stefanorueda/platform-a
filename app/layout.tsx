@@ -15,7 +15,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Platform A | Residential Construction Marketplace",
+  title: "BidProof | Residential Construction Marketplace",
   description:
     "Find verified residential contractors, compare bids, source materials smarter, and move your project into SiteProof when construction starts.",
 };

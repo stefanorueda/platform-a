@@ -11,7 +11,7 @@ const TOPICS = [
 ];
 
 const FAQ = [
-  { q: "Is Platform A free for homeowners?", a: "Yes — posting projects and comparing bids is always free for homeowners." },
+  { q: "Is BidProof free for homeowners?", a: "Yes — posting projects and comparing bids is always free for homeowners." },
   { q: "How does contractor verification work?", a: "We verify licenses, insurance, and reviews before contractors appear in the marketplace." },
   { q: "What is SiteProof?", a: "SiteProof is our sister operations platform for inspections, daily reports, and project management after construction starts." },
 ];
@@ -25,7 +25,7 @@ export default function HelpPage() {
         <div className="max-w-2xl">
           <h1 className="text-4xl font-bold tracking-tight text-pa-text md:text-5xl">Help center</h1>
           <p className="mt-4 text-lg text-pa-text-sec">
-            Guides and answers for homeowners, contractors, and suppliers using Platform A.
+            Guides and answers for homeowners, contractors, and suppliers using BidProof.
           </p>
           <div className="relative mt-8">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-pa-muted" />

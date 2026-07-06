@@ -39,9 +39,9 @@ export function DashboardShell({
       >
         <div className="flex h-16 items-center justify-between border-b border-pa-border px-4">
           <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-pa-accent text-pa-accent-fg text-xs font-bold">PA</div>
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-pa-accent text-pa-accent-fg text-xs font-bold">BP</div>
             <div>
-              <p className="text-sm font-semibold">Platform A</p>
+              <p className="text-sm font-semibold">BidProof</p>
               <p className="text-xs text-pa-text-sec">{roleLabel}</p>
             </div>
           </Link>

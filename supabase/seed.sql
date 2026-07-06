@@ -1,4 +1,4 @@
--- Platform A development seed data
+-- BidProof development seed data
 -- Marked with is_dev_seed = true on SiteProof leads
 -- Run ONLY in development environments
 

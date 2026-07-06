@@ -1,4 +1,4 @@
--- Platform A: Residential construction bidding & procurement marketplace
+-- BidProof: Residential construction bidding & procurement marketplace
 -- Apply with Supabase CLI or SQL editor
 
 -- ---------------------------------------------------------------------------

@@ -15,9 +15,9 @@ export function MarketingNav() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-pa-accent text-pa-accent-fg font-bold text-sm">
-            PA
+            BP
           </div>
-          <span className="font-semibold text-pa-text">Platform A</span>
+          <span className="font-semibold text-pa-text">BidProof</span>
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
           {NAV.map((item) => (
@@ -44,7 +44,7 @@ export function MarketingFooter() {
     <footer className="border-t border-pa-border bg-pa-surface-0">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
         <div>
-          <p className="font-semibold text-pa-text">Platform A</p>
+          <p className="font-semibold text-pa-text">BidProof</p>
           <p className="mt-2 text-sm text-pa-text-sec">
             The friendly front door for residential construction — find contractors, compare bids, source materials, and move into SiteProof.
           </p>
@@ -74,7 +74,7 @@ export function MarketingFooter() {
         </div>
       </div>
       <div className="border-t border-pa-border py-6 text-center text-xs text-pa-muted">
-        © {new Date().getFullYear()} Platform A · Sister product to SiteProof
+        © {new Date().getFullYear()} BidProof · Sister product to SiteProof
       </div>
     </footer>
   );

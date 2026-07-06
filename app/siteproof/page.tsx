@@ -8,7 +8,7 @@ const HANDOFF_STEPS = [
   {
     icon: ClipboardCheck,
     title: "Award & procurement complete",
-    desc: "Once a contractor is awarded and materials are sourced on Platform A, your project data is ready for operations.",
+    desc: "Once a contractor is awarded and materials are sourced on BidProof, your project data is ready for operations.",
   },
   {
     icon: HardHat,
@@ -33,10 +33,10 @@ export default function SiteProofPage() {
           <div className="max-w-2xl">
             <p className="mb-4 text-sm font-medium text-pa-accent">Sister product</p>
             <h1 className="text-4xl font-bold tracking-tight text-pa-text md:text-5xl">
-              Platform A hands off to SiteProof
+              BidProof hands off to SiteProof
             </h1>
             <p className="mt-4 text-lg text-pa-text-sec">
-              Platform A is your friendly marketplace front door — find contractors, compare bids, and source materials. When construction starts, move into SiteProof for full project operations.
+              BidProof is your friendly marketplace front door — find contractors, compare bids, and source materials. When construction starts, move into SiteProof for full project operations.
             </p>
           </div>
         </div>
@@ -45,7 +45,7 @@ export default function SiteProofPage() {
       <section className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="text-2xl font-bold text-pa-text">What is SiteProof?</h2>
         <p className="mt-4 max-w-3xl text-pa-text-sec">
-          SiteProof is the construction operations platform where awarded projects live day to day. While Platform A handles discovery, bidding, and procurement, SiteProof is the control room for inspections, daily field reports, compliance documentation, and stakeholder communication once shovels hit dirt.
+          SiteProof is the construction operations platform where awarded projects live day to day. While BidProof handles discovery, bidding, and procurement, SiteProof is the control room for inspections, daily field reports, compliance documentation, and stakeholder communication once shovels hit dirt.
         </p>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {[
@@ -68,7 +68,7 @@ export default function SiteProofPage() {
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-2xl font-bold text-pa-text">How the handoff works</h2>
           <p className="mt-3 max-w-2xl text-pa-text-sec">
-            No duplicate data entry — project scope, awarded contractor, and procurement records flow from Platform A into SiteProof when you&apos;re ready to build.
+            No duplicate data entry — project scope, awarded contractor, and procurement records flow from BidProof into SiteProof when you&apos;re ready to build.
           </p>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {HANDOFF_STEPS.map((step, i) => (
@@ -88,7 +88,7 @@ export default function SiteProofPage() {
           </div>
           <Button className="mt-10" asChild>
             <Link href="/register">
-              Start on Platform A <ArrowRight className="h-4 w-4" />
+              Start on BidProof <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
         </div>

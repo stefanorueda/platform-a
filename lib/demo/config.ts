@@ -13,26 +13,26 @@ export const DEMO_COOKIE = "pa_demo_role";
 export const DEMO_USERS = {
   homeowner: {
     id: "00000000-0000-4000-8000-000000000001",
-    email: "sarah.homeowner@demo.platforma.dev",
+    email: "sarah.homeowner@demo.bidproof.dev",
     full_name: "Sarah Mitchell",
     role: "homeowner" as const,
   },
   contractor: {
     id: "00000000-0000-4000-8000-000000000002",
-    email: "mike.contractor@demo.platforma.dev",
+    email: "mike.contractor@demo.bidproof.dev",
     full_name: "Mike Torres Construction",
     role: "contractor" as const,
   },
   supplier: {
     id: "00000000-0000-4000-8000-000000000003",
-    email: "buildmart@demo.platforma.dev",
+    email: "buildmart@demo.bidproof.dev",
     full_name: "BuildMart Supply Co.",
     role: "supplier" as const,
   },
   admin: {
     id: "00000000-0000-4000-8000-000000000004",
-    email: "admin@demo.platforma.dev",
-    full_name: "Platform Admin",
+    email: "admin@demo.bidproof.dev",
+    full_name: "BidProof Admin",
     role: "admin" as const,
   },
 };

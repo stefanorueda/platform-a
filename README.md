@@ -1,4 +1,4 @@
-# Platform A (bidproof)
+# BidProof
 
 Residential construction bidding and procurement marketplace — sister product to SiteProof.
 
@@ -71,7 +71,7 @@ supabase/      → Migrations and seed data
 
 ## Design
 
-Platform A shares typography and component quality with SiteProof (Space Grotesk, Inter) but uses a warmer, residential marketplace identity — light-first, approachable homeowner UX, discovery-focused contractor/supplier dashboards.
+BidProof shares typography and component quality with SiteProof (Space Grotesk, Inter) but uses a warmer, residential marketplace identity — light-first, approachable homeowner UX, discovery-focused contractor/supplier dashboards.
 
 ## Development seed
 

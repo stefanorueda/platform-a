@@ -17,8 +17,8 @@ export default async function OnboardingPage() {
     <div className="min-h-screen bg-pa-bg">
       <div className="mx-auto max-w-2xl px-4 py-12">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-pa-accent text-pa-accent-fg font-bold">PA</div>
-          <h1 className="text-2xl font-bold text-pa-text">Welcome to Platform A</h1>
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-pa-accent text-pa-accent-fg font-bold">BP</div>
+          <h1 className="text-2xl font-bold text-pa-text">Welcome to BidProof</h1>
           <p className="mt-2 text-pa-text-sec">Let&apos;s set up your account in a few steps.</p>
         </div>
         <OnboardingClient profile={profile} />

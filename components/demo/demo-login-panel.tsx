@@ -9,7 +9,7 @@ const DEMO_ROLES = [
   { id: "homeowner" as const, label: "Homeowner", icon: Home, desc: "Sarah Mitchell — 3 projects, compare bids" },
   { id: "contractor" as const, label: "Contractor", icon: Hammer, desc: "Mike Torres — bids, RFQs, SiteProof" },
   { id: "supplier" as const, label: "Supplier", icon: Package, desc: "BuildMart — RFQ invites & quotes" },
-  { id: "admin" as const, label: "Admin", icon: Shield, desc: "Platform admin — analytics & leads" },
+  { id: "admin" as const, label: "Admin", icon: Shield, desc: "BidProof admin — analytics & leads" },
 ];
 
 export function DemoLoginPanel() {
@@ -18,7 +18,7 @@ export function DemoLoginPanel() {
       <CardHeader>
         <CardTitle className="text-base">Try demo mode</CardTitle>
         <CardDescription>
-          Explore Platform A with realistic sample data — no account or database required.
+          Explore BidProof with realistic sample data — no account or database required.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-2 sm:grid-cols-2">

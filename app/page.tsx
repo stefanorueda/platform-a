@@ -103,7 +103,7 @@ export default function HomePage() {
         <div className="rounded-3xl border border-pa-border bg-gradient-to-r from-pa-card to-pa-accent-muted/20 p-8 md:p-12">
           <h2 className="text-2xl font-bold text-pa-text md:text-3xl">Built to hand off to SiteProof</h2>
           <p className="mt-4 max-w-2xl text-pa-text-sec">
-            Platform A is your friendly marketplace front door. When a project is awarded and materials are sourced, move into SiteProof — the construction control room for inspections, daily reports, and full project operations.
+            BidProof is your friendly marketplace front door. When a project is awarded and materials are sourced, move into SiteProof — the construction control room for inspections, daily reports, and full project operations.
           </p>
           <Button className="mt-6" variant="secondary" asChild>
             <Link href="/siteproof">Learn about SiteProof <ArrowRight className="h-4 w-4" /></Link>
