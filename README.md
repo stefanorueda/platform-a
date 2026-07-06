@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Platform A (bidproof)
 
-## Getting Started
+Residential construction bidding and procurement marketplace — sister product to SiteProof.
 
-First, run the development server:
+## Stack
+
+- Next.js 14 App Router, TypeScript
+- Supabase Auth, Postgres, Storage
+- Tailwind CSS, Shadcn-style components
+- React Hook Form, Zod, Server Actions
+
+## Setup
+
+1. Copy environment variables:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.local.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Create a Supabase project and apply the schema:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# SQL editor or Supabase CLI
+supabase db push
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Install and run:
 
-## Learn More
+```bash
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. Optional: enable AI assistants
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+AI_API_KEY=sk-...
+AI_PROVIDER=openai  # or anthropic
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+5. Optional: SiteProof API handoff
 
-## Deploy on Vercel
+```bash
+SITEPROOF_API_URL=https://your-siteproof-api
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Without API keys, AI panels show a clean disabled state. SiteProof handoff creates a local record with status `ready` — no fake API success.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Architecture
+
+```
+app/           → Routes (public, auth, role dashboards)
+components/    → UI, layouts, forms
+lib/           → Supabase, auth, AI, validations
+server/        → Server actions, services
+types/         → Domain types and enums
+supabase/      → Migrations and seed data
+```
+
+## Core flows
+
+1. Register → role onboarding → role dashboard
+2. Homeowner posts project (multi-step) → publish
+3. Contractor discovers projects → submits bid
+4. Homeowner compares bids → awards contractor
+5. SiteProof lead auto-created on award
+6. Contractor creates RFQ → invites suppliers
+7. Supplier submits quote → contractor accepts → PO created
+8. Delivery and invoice tracking
+9. SiteProof handoff packages project data
+
+## Design
+
+Platform A shares typography and component quality with SiteProof (Space Grotesk, Inter) but uses a warmer, residential marketplace identity — light-first, approachable homeowner UX, discovery-focused contractor/supplier dashboards.
+
+## Development seed
+
+See `supabase/seed.sql`. Create test users in Supabase Auth, assign roles via `profiles`, then seed projects with `[DEV]` prefix.

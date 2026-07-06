@@ -1,0 +1,1 @@
+﻿import { EmptyState } from "@/components/ui/states"; export default function MessagesPage() { return <div className="space-y-6"><h1 className="text-2xl font-bold">Messages</h1><EmptyState title="No conversations" description="Messages tied to projects, bids, and RFQs will appear here." /></div>; }

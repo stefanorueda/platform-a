@@ -1,0 +1,100 @@
+import Link from "next/link";
+import { ArrowRight, ClipboardCheck, FileText, HardHat, Shield } from "lucide-react";
+import { MarketingNav, MarketingFooter } from "@/components/layout/marketing";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+const HANDOFF_STEPS = [
+  {
+    icon: ClipboardCheck,
+    title: "Award & procurement complete",
+    desc: "Once a contractor is awarded and materials are sourced on Platform A, your project data is ready for operations.",
+  },
+  {
+    icon: HardHat,
+    title: "Activate SiteProof",
+    desc: "Your project team gets access to SiteProof — the construction control room for day-to-day field work.",
+  },
+  {
+    icon: FileText,
+    title: "Run operations",
+    desc: "Manage inspections, daily reports, punch lists, and stakeholder updates from one operations platform.",
+  },
+];
+
+export default function SiteProofPage() {
+  return (
+    <div className="min-h-screen bg-pa-bg">
+      <MarketingNav />
+
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-pa-accent-muted/30 via-pa-bg to-pa-surface-0" />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
+          <div className="max-w-2xl">
+            <p className="mb-4 text-sm font-medium text-pa-accent">Sister product</p>
+            <h1 className="text-4xl font-bold tracking-tight text-pa-text md:text-5xl">
+              Platform A hands off to SiteProof
+            </h1>
+            <p className="mt-4 text-lg text-pa-text-sec">
+              Platform A is your friendly marketplace front door — find contractors, compare bids, and source materials. When construction starts, move into SiteProof for full project operations.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <h2 className="text-2xl font-bold text-pa-text">What is SiteProof?</h2>
+        <p className="mt-4 max-w-3xl text-pa-text-sec">
+          SiteProof is the construction operations platform where awarded projects live day to day. While Platform A handles discovery, bidding, and procurement, SiteProof is the control room for inspections, daily field reports, compliance documentation, and stakeholder communication once shovels hit dirt.
+        </p>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {[
+            { title: "Inspections", desc: "Schedule, track, and document inspections with photo evidence and sign-offs." },
+            { title: "Daily reports", desc: "Capture weather, crew, progress, and issues from the field in real time." },
+            { title: "Project operations", desc: "Punch lists, change orders, and full visibility for owners and project teams." },
+          ].map((item) => (
+            <Card key={item.title}>
+              <CardHeader>
+                <Shield className="h-6 w-6 text-pa-accent" />
+                <CardTitle className="text-base">{item.title}</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm text-pa-text-sec">{item.desc}</CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-pa-surface-0 py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="text-2xl font-bold text-pa-text">How the handoff works</h2>
+          <p className="mt-3 max-w-2xl text-pa-text-sec">
+            No duplicate data entry — project scope, awarded contractor, and procurement records flow from Platform A into SiteProof when you&apos;re ready to build.
+          </p>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {HANDOFF_STEPS.map((step, i) => (
+              <Card key={step.title}>
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-pa-accent text-sm font-bold text-pa-accent-fg">
+                      {i + 1}
+                    </span>
+                    <step.icon className="h-5 w-5 text-pa-accent" />
+                  </div>
+                  <CardTitle className="text-base">{step.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="text-sm text-pa-text-sec">{step.desc}</CardContent>
+              </Card>
+            ))}
+          </div>
+          <Button className="mt-10" asChild>
+            <Link href="/register">
+              Start on Platform A <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
+      <MarketingFooter />
+    </div>
+  );
+}
