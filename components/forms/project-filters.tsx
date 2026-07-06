@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { PROJECT_TYPES } from "@/types/domain";
 
-export function ProjectFilters() {
+export function ProjectFilters({ basePath = "/contractor/projects" }: { basePath?: string }) {
   const router = useRouter();
   const params = useSearchParams();
 
@@ -16,7 +16,7 @@ export function ProjectFilters() {
     if (fd.get("city")) q.set("city", fd.get("city") as string);
     if (fd.get("project_type")) q.set("project_type", fd.get("project_type") as string);
     if (fd.get("budget_min")) q.set("budget_min", fd.get("budget_min") as string);
-    router.push(`/contractor/projects?${q.toString()}`);
+    router.push(`${basePath}?${q.toString()}`);
   }
 
   return (

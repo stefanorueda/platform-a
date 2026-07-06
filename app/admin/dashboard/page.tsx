@@ -1,9 +1,14 @@
 import { getAdminAnalytics } from "@/server/actions/platform";
+import { ActivityFeed } from "@/components/marketplace/activity-feed";
+import { getMarketplaceActivity } from "@/server/actions/projects";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/utils";
 
 export default async function AdminDashboardPage() {
-  const analytics = await getAdminAnalytics();
+  const [analytics, activity] = await Promise.all([
+    getAdminAnalytics(),
+    getMarketplaceActivity(6),
+  ]);
 
   const metrics = [
     { label: "Total users", value: analytics.profiles },
@@ -19,26 +24,45 @@ export default async function AdminDashboardPage() {
   ];
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Admin dashboard</h1>
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-2xl font-bold">Admin dashboard</h1>
+        <p className="text-pa-text-sec">Platform overview and marketplace activity.</p>
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {metrics.map((m) => (
           <Card key={m.label}>
-            <CardHeader className="pb-2"><CardTitle className="text-sm text-pa-text-sec">{m.label}</CardTitle></CardHeader>
-            <CardContent><p className="text-2xl font-bold">{m.value}</p></CardContent>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm text-pa-text-sec">{m.label}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-2xl font-bold">{m.value}</p>
+            </CardContent>
           </Card>
         ))}
       </div>
-      <Card>
-        <CardHeader><CardTitle>Users by role</CardTitle></CardHeader>
-        <CardContent>
-          <div className="flex flex-wrap gap-4 text-sm">
-            {Object.entries(analytics.byRole).map(([role, count]) => (
-              <span key={role} className="rounded-lg bg-pa-surface-0 px-3 py-1">{role}: <strong>{count}</strong></span>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+
+      <div className="grid gap-8 lg:grid-cols-2">
+        <ActivityFeed items={activity} title="Recent marketplace activity" />
+        <Card>
+          <CardHeader>
+            <CardTitle>Users by role</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-wrap gap-4 text-sm">
+              {Object.entries(analytics.byRole).map(([role, count]) => (
+                <span
+                  key={role}
+                  className="rounded-lg bg-pa-surface-0 px-3 py-1"
+                >
+                  {role}: <strong>{count}</strong>
+                </span>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }

@@ -1,10 +1,7 @@
 import Link from "next/link";
-import { MapPin, Star } from "lucide-react";
 import { MarketingNav, MarketingFooter } from "@/components/layout/marketing";
+import { ContractorCard } from "@/components/marketplace/contractor-card";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Avatar } from "@/components/ui/avatar";
 import { getDirectoryContractors } from "@/server/actions/procurement";
 
 export default async function ContractorsPage() {
@@ -16,7 +13,9 @@ export default async function ContractorsPage() {
 
       <section className="mx-auto max-w-6xl px-4 py-16 md:py-24">
         <div className="max-w-2xl">
-          <h1 className="text-4xl font-bold tracking-tight text-pa-text md:text-5xl">Contractor directory</h1>
+          <h1 className="text-4xl font-bold tracking-tight text-pa-text md:text-5xl">
+            Contractor directory
+          </h1>
           <p className="mt-4 text-lg text-pa-text-sec">
             Browse verified residential contractors by service area and specialty.
           </p>
@@ -26,32 +25,12 @@ export default async function ContractorsPage() {
       <section className="bg-pa-surface-0 py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-2xl font-bold text-pa-text">Featured contractors</h2>
-          <p className="mt-2 text-pa-text-sec">{contractors.length} verified contractors in Central Texas</p>
+          <p className="mt-2 text-pa-text-sec">
+            {contractors.length} verified contractors in Central Texas
+          </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {contractors.map((contractor) => (
-              <Card key={contractor.id}>
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <Avatar name={contractor.company_name} kind="company" size="lg" />
-                    <Badge variant={contractor.verification_status === "verified" ? "success" : "default"}>
-                      {contractor.verification_status}
-                    </Badge>
-                  </div>
-                  <CardTitle className="text-lg">{contractor.company_name}</CardTitle>
-                  <CardDescription className="flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5" /> {contractor.area}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-2 text-sm text-pa-text-sec">
-                  <p>{contractor.specialty}</p>
-                  <p className="flex items-center gap-1">
-                    <Star className="h-4 w-4 fill-pa-warm text-pa-warm" /> {contractor.average_rating} · {contractor.review_count} reviews
-                  </p>
-                  {contractor.years_in_business && (
-                    <p>{contractor.years_in_business} years in business · License {contractor.license_number}</p>
-                  )}
-                </CardContent>
-              </Card>
+              <ContractorCard key={contractor.id} contractor={contractor} />
             ))}
           </div>
         </div>

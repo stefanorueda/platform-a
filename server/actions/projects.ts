@@ -195,3 +195,103 @@ export async function getHomeownerConversations() {
     .order("last_message_at", { ascending: false });
   return data ?? [];
 }
+
+export type { MarketplaceStats, MarketplaceActivity, ProjectWithStats } from "@/lib/demo/repository";
+
+export async function getPublishedProjectsWithStats(filters?: {
+  city?: string;
+  project_type?: string;
+  budget_min?: number;
+  requires_site_visit?: boolean;
+}) {
+  if (isDemoMode()) return demoRepo.demoGetPublishedProjectsWithStats(filters);
+
+  const projects = await getPublishedProjects(filters);
+  const supabase = await createServerSupabaseClient();
+
+  const enriched = await Promise.all(
+    projects.map(async (project) => {
+      const { data: bids } = await supabase
+        .from("contractor_bids")
+        .select("total_price")
+        .eq("project_id", project.id)
+        .not("status", "in", '("draft","withdrawn","expired")');
+
+      const prices = (bids ?? [])
+        .map((b) => b.total_price)
+        .filter((p): p is number => p != null);
+
+      return {
+        ...project,
+        bid_count: bids?.length ?? 0,
+        lowest_bid: prices.length ? Math.min(...prices) : null,
+      };
+    })
+  );
+
+  return enriched;
+}
+
+export async function getMarketplaceStats() {
+  if (isDemoMode()) return demoRepo.demoGetMarketplaceStats();
+
+  const supabase = await createServerSupabaseClient();
+  const [
+    { count: openProjects },
+    { count: verifiedContractors },
+    { count: totalBids },
+    { data: bidRows },
+    { count: awardedProjects },
+  ] = await Promise.all([
+    supabase
+      .from("projects")
+      .select("*", { count: "exact", head: true })
+      .in("status", ["published", "bidding", "shortlisted"]),
+    supabase
+      .from("contractor_profiles")
+      .select("*", { count: "exact", head: true })
+      .eq("verification_status", "verified"),
+    supabase
+      .from("contractor_bids")
+      .select("*", { count: "exact", head: true })
+      .not("status", "in", '("draft","withdrawn","expired")'),
+    supabase
+      .from("contractor_bids")
+      .select("total_price")
+      .not("status", "in", '("draft","withdrawn","expired")'),
+    supabase
+      .from("awarded_projects")
+      .select("*", { count: "exact", head: true }),
+  ]);
+
+  const bidVolume = (bidRows ?? []).reduce(
+    (sum, b) => sum + (b.total_price ?? 0),
+    0
+  );
+
+  return {
+    open_projects: openProjects ?? 0,
+    verified_contractors: verifiedContractors ?? 0,
+    total_bids: totalBids ?? 0,
+    bid_volume: bidVolume,
+    awarded_projects: awardedProjects ?? 0,
+  };
+}
+
+export async function getMarketplaceActivity(limit = 8) {
+  if (isDemoMode()) return demoRepo.demoGetMarketplaceActivity(limit);
+  return [];
+}
+
+export async function getFeaturedReviews(limit = 3) {
+  if (isDemoMode()) return demoRepo.demoGetFeaturedReviews(limit);
+  const supabase = await createServerSupabaseClient();
+  const { data } = await supabase
+    .from("reviews")
+    .select("*")
+    .eq("status", "published")
+    .eq("review_type", "contractor")
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  return data ?? [];
+}

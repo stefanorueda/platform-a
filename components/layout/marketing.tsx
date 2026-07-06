@@ -2,10 +2,10 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 const NAV = [
+  { href: "/projects", label: "Browse projects" },
+  { href: "/contractors", label: "Contractors" },
+  { href: "/suppliers", label: "Suppliers" },
   { href: "/how-it-works", label: "How it works" },
-  { href: "/for-homeowners", label: "Homeowners" },
-  { href: "/for-contractors", label: "Contractors" },
-  { href: "/for-suppliers", label: "Suppliers" },
   { href: "/pricing", label: "Pricing" },
 ];
 
@@ -48,6 +48,14 @@ export function MarketingFooter() {
           <p className="mt-2 text-sm text-pa-text-sec">
             The friendly front door for residential construction — find contractors, compare bids, source materials, and move into SiteProof.
           </p>
+        </div>
+        <div>
+          <p className="text-sm font-medium text-pa-text">Marketplace</p>
+          <ul className="mt-3 space-y-2 text-sm text-pa-text-sec">
+            <li><Link href="/projects" className="hover:text-pa-text">Browse projects</Link></li>
+            <li><Link href="/contractors" className="hover:text-pa-text">Contractors</Link></li>
+            <li><Link href="/suppliers" className="hover:text-pa-text">Suppliers</Link></li>
+          </ul>
         </div>
         <div>
           <p className="text-sm font-medium text-pa-text">Product</p>

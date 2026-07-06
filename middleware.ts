@@ -9,6 +9,7 @@ const PUBLIC_PREFIXES = [
   "/for-suppliers",
   "/contractors",
   "/suppliers",
+  "/projects",
   "/pricing",
   "/help",
   "/contact",
