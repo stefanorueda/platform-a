@@ -23,120 +23,154 @@ function unsplash(photoId: string, width = 800): string {
   return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=80`;
 }
 
+// Verified working Unsplash photo IDs (404-prone IDs removed).
+const PHOTOS = {
+  kitchen1: "photo-1556912173-3bb406ef7e77",
+  kitchen2: "photo-1565538810643-b5bdb714032a",
+  bath1: "photo-1620626011761-996317b8d101",
+  bath2: "photo-1600566753190-17f0baa2a6c3",
+  bath3: "photo-1552321554-5fefe8c9ef14",
+  exterior1: "photo-1600585154340-be6161a56a0c",
+  exterior2: "photo-1600585154526-990dced4db0d",
+  exterior3: "photo-1564013799919-ab600027ffc6",
+  exterior4: "photo-1570129477492-45c003edd2be",
+  interior1: "photo-1600607687939-ce8a6c25118c",
+  interior2: "photo-1600210492493-0946911123ea",
+  interior3: "photo-1600566753086-00f18fb6b3ea",
+  interior4: "photo-1616486338812-3dadae4b4ace",
+  interior5: "photo-1560185007-cde436f6a4d0",
+  interior6: "photo-1600607687644-c7171b42498f",
+  interior7: "photo-1600585152915-d208bec867a1",
+  flooring1: "photo-1615873968403-89e068629265",
+  flooring2: "photo-1586023492125-27b2c045efd7",
+  roof1: "photo-1558618666-fcd25c85cd64",
+  roof2: "photo-1600585152915-d208bec867a1",
+  build1: "photo-1486406146926-c627a92ad1ab",
+  build2: "photo-1503387762-592deb58ef4e",
+  landscape1: "photo-1585320806297-9794b3e4eeae",
+  landscape2: "photo-1598902108854-10e335adac99",
+  site1: "photo-1504307651254-35680f356dfd",
+  warehouse: "photo-1586528116311-ad8dd3c8310d",
+  concrete: "photo-1541888946425-d81bb19240f5",
+  electrical: "photo-1621905252507-b35492cc74b4",
+  fixtures: "photo-1584622650111-993a426fbf0a",
+  house: "photo-1560518883-ce09059eeffa",
+} as const;
+
 const DEFAULT_PROJECT_IMAGES: ProjectImageSet = {
-  cover: unsplash("photo-1503387762-592deb58ef4e"),
+  cover: unsplash(PHOTOS.interior1),
   gallery: [
-    unsplash("photo-1503387762-592deb58ef4e"),
-    unsplash("photo-1600585154340-be6161a56a0c"),
-    unsplash("photo-1600047509807-ba8f99d2cd2a"),
+    unsplash(PHOTOS.interior1),
+    unsplash(PHOTOS.exterior2),
+    unsplash(PHOTOS.build2),
   ],
 };
 
 export const PROJECT_IMAGES: Record<ProjectType, ProjectImageSet> = {
   kitchen_remodel: {
-    cover: unsplash("photo-1556912173-3bb406ef7e77"),
+    cover: unsplash(PHOTOS.kitchen1),
     gallery: [
-      unsplash("photo-1556912173-3bb406ef7e77"),
-      unsplash("photo-1556911220-bff31c16dba4"),
-      unsplash("photo-1600489000022-2082d3f1f806"),
-      unsplash("photo-1565538810643-b5bdb714032a"),
+      unsplash(PHOTOS.kitchen1),
+      unsplash(PHOTOS.kitchen2),
+      unsplash(PHOTOS.interior6),
+      unsplash(PHOTOS.interior5),
     ],
   },
   bathroom_remodel: {
-    cover: unsplash("photo-1620626011761-996317b8d101"),
+    cover: unsplash(PHOTOS.bath1),
     gallery: [
-      unsplash("photo-1620626011761-996317b8d101"),
-      unsplash("photo-1600566753190-17f0baa2a6c3"),
-      unsplash("photo-1552321554-5fefe8c9ef14"),
-      unsplash("photo-1584622650111-993a426fbf0a"),
+      unsplash(PHOTOS.bath1),
+      unsplash(PHOTOS.bath2),
+      unsplash(PHOTOS.bath3),
+      unsplash(PHOTOS.fixtures),
     ],
   },
   deck_patio: {
-    cover: unsplash("photo-1600585154340-be6161a56a0c"),
+    cover: unsplash(PHOTOS.exterior1),
     gallery: [
-      unsplash("photo-1600585154340-be6161a56a0c"),
-      unsplash("photo-1600607687644-c7171b42498f"),
-      unsplash("photo-1591825729269-caeb344f7336"),
-      unsplash("photo-1564013799919-ab600027ffc6"),
+      unsplash(PHOTOS.exterior1),
+      unsplash(PHOTOS.exterior3),
+      unsplash(PHOTOS.landscape1),
+      unsplash(PHOTOS.exterior4),
     ],
   },
   whole_home_renovation: {
-    cover: unsplash("photo-1600607687939-ce8a6c25118c"),
+    cover: unsplash(PHOTOS.interior1),
     gallery: [
-      unsplash("photo-1600607687939-ce8a6c25118c"),
-      unsplash("photo-1600210492493-0946911123ea"),
-      unsplash("photo-1600566753086-00f18fb6b3ea"),
-      unsplash("photo-1616486338812-3dadae4b4ace"),
+      unsplash(PHOTOS.interior1),
+      unsplash(PHOTOS.interior2),
+      unsplash(PHOTOS.interior3),
+      unsplash(PHOTOS.interior4),
     ],
   },
   addition: {
-    cover: unsplash("photo-1600047509807-ba8f99d2cd2a"),
+    cover: unsplash(PHOTOS.exterior2),
     gallery: [
-      unsplash("photo-1600047509807-ba8f99d2cd2a"),
-      unsplash("photo-1600585154526-990dced4db0d"),
-      unsplash("photo-1600607687920-4e2a09cf159d"),
-      unsplash("photo-1605276374104-dee2cf0e3ce6"),
+      unsplash(PHOTOS.exterior2),
+      unsplash(PHOTOS.build1),
+      unsplash(PHOTOS.exterior4),
+      unsplash(PHOTOS.site1),
     ],
   },
   roofing: {
-    cover: unsplash("photo-1632833238188-e79d7468616a"),
+    cover: unsplash(PHOTOS.roof1),
     gallery: [
-      unsplash("photo-1632833238188-e79d7468616a"),
-      unsplash("photo-1600585152915-d208bec867a1"),
-      unsplash("photo-1595846519841-68f925e4d03a"),
-      unsplash("photo-1558618666-fcd25c85cd64"),
+      unsplash(PHOTOS.roof1),
+      unsplash(PHOTOS.roof2),
+      unsplash(PHOTOS.exterior2),
+      unsplash(PHOTOS.site1),
     ],
   },
   flooring: {
-    cover: unsplash("photo-1615873968403-89e068629265"),
+    cover: unsplash(PHOTOS.flooring1),
     gallery: [
-      unsplash("photo-1615873968403-89e068629265"),
-      unsplash("photo-1600607687920-4e2a09cf159d"),
-      unsplash("photo-1586023492125-27b2c045efd7"),
-      unsplash("photo-1600210492493-0946911123ea"),
+      unsplash(PHOTOS.flooring1),
+      unsplash(PHOTOS.flooring2),
+      unsplash(PHOTOS.interior3),
+      unsplash(PHOTOS.interior2),
     ],
   },
   new_build: {
-    cover: unsplash("photo-1600585154526-990dced4db0d"),
+    cover: unsplash(PHOTOS.exterior2),
     gallery: [
-      unsplash("photo-1600585154526-990dced4db0d"),
-      unsplash("photo-1600047509807-ba8f99d2cd2a"),
-      unsplash("photo-1600585154340-be6161a56a0c"),
-      unsplash("photo-1600607687644-c7171b42498f"),
+      unsplash(PHOTOS.exterior2),
+      unsplash(PHOTOS.build1),
+      unsplash(PHOTOS.exterior1),
+      unsplash(PHOTOS.site1),
     ],
   },
   landscaping: {
-    cover: unsplash("photo-1558904541-efa8a796ff0d"),
+    cover: unsplash(PHOTOS.landscape1),
     gallery: [
-      unsplash("photo-1558904541-efa8a796ff0d"),
-      unsplash("photo-1598902108854-10e335adac99"),
-      unsplash("photo-1585320806297-9794b3e4eeae"),
-      unsplash("photo-1564013799919-ab600027ffc6"),
+      unsplash(PHOTOS.landscape1),
+      unsplash(PHOTOS.landscape2),
+      unsplash(PHOTOS.exterior3),
+      unsplash(PHOTOS.exterior1),
     ],
   },
   other: DEFAULT_PROJECT_IMAGES,
 };
 
 export const CATALOG_IMAGES: Record<string, string> = {
-  lumber: unsplash("photo-1591825729269-caeb344f7336", 400),
-  hardware: unsplash("photo-1504148455326-c376922d03a7", 400),
-  roofing: unsplash("photo-1632833238188-e79d7468616a", 400),
-  concrete: unsplash("photo-1541888946425-d81bb19240f5", 400),
-  cabinetry: unsplash("photo-1556911220-bff31c16dba4", 400),
-  fixtures: unsplash("photo-1584622650111-993a426fbf0a", 400),
-  electrical: unsplash("photo-1621905252507-b35492cc74b4", 400),
-  plumbing: unsplash("photo-1604709173415-07c3d8cb125f", 400),
+  lumber: unsplash(PHOTOS.exterior3, 400),
+  hardware: unsplash(PHOTOS.electrical, 400),
+  roofing: unsplash(PHOTOS.roof1, 400),
+  concrete: unsplash(PHOTOS.concrete, 400),
+  cabinetry: unsplash(PHOTOS.kitchen2, 400),
+  fixtures: unsplash(PHOTOS.fixtures, 400),
+  electrical: unsplash(PHOTOS.electrical, 400),
+  plumbing: unsplash(PHOTOS.fixtures, 400),
 };
 
-const CATALOG_FALLBACK = unsplash("photo-1586528116311-ad8dd3c8310d", 400);
+const CATALOG_FALLBACK = unsplash(PHOTOS.warehouse, 400);
 
-export const HERO_IMAGE = unsplash("photo-1600585154340-be6161a56a0c", 1600);
-export const FOR_HOMEOWNERS_HERO = unsplash("photo-1600607687939-ce8a6c25118c", 1200);
-export const FOR_CONTRACTORS_HERO = unsplash("photo-1504307651254-35680f356dfd", 1200);
-export const FOR_SUPPLIERS_HERO = unsplash("photo-1586528116311-ad8dd3c8310d", 1200);
-export const SITEPROOF_HERO = unsplash("photo-1541888946425-d81bb19240f5", 1200);
-export const SITEPROOF_FIELD = unsplash("photo-1504307651254-35680f356dfd", 800);
-export const SITEPROOF_INSPECTION = unsplash("photo-1595846519841-68f925e4d03a", 800);
+export const HERO_IMAGE = unsplash(PHOTOS.exterior1, 1600);
+export const FOR_HOMEOWNERS_HERO = unsplash(PHOTOS.interior1, 1200);
+export const FOR_CONTRACTORS_HERO = unsplash(PHOTOS.site1, 1200);
+export const FOR_SUPPLIERS_HERO = unsplash(PHOTOS.warehouse, 1200);
+export const SITEPROOF_HERO = unsplash(PHOTOS.concrete, 1200);
+export const SITEPROOF_FIELD = unsplash(PHOTOS.site1, 800);
+export const SITEPROOF_INSPECTION = unsplash(PHOTOS.roof1, 800);
 
 export function projectCover(project: { project_type?: string | null }): string {
   const type = (project.project_type ?? "other") as ProjectType;

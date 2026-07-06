@@ -11,41 +11,52 @@ export default function HomePage() {
     <div className="min-h-screen bg-pa-bg">
       <MarketingNav />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 scale-105">
+      {/* Hero — solid text panel left, image right */}
+      <section className="relative overflow-hidden bg-pa-bg">
+        <div className="grid lg:grid-cols-2">
+          <div className="relative z-10 flex items-center px-4 py-16 md:py-24 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-pa-surface-0 px-3 py-1 text-xs font-medium text-pa-accent shadow-pa">
+                <Sparkles className="h-3.5 w-3.5" /> Residential construction marketplace
+              </p>
+              <h1 className="text-balance text-4xl font-bold tracking-tight text-pa-text md:text-5xl lg:text-6xl">
+                Find verified contractors, compare bids, source materials smarter
+              </h1>
+              <p className="mt-6 text-lg text-pa-text-sec md:text-xl">
+                Find verified residential contractors, compare bids, source materials smarter, and move your project into SiteProof when construction starts.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button size="lg" asChild>
+                  <Link href="/register">Post your project <ArrowRight className="h-4 w-4" /></Link>
+                </Button>
+                <Button size="lg" variant="secondary" asChild>
+                  <Link href="/for-contractors">I&apos;m a contractor</Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+          <div className="relative hidden min-h-[420px] lg:block">
+            <Image
+              src={HERO_IMAGE}
+              alt="Modern residential home"
+              fill
+              className="object-cover"
+              priority
+              sizes="50vw"
+            />
+          </div>
+        </div>
+        {/* Mobile: subtle image band below text */}
+        <div className="relative h-48 lg:hidden">
           <Image
             src={HERO_IMAGE}
             alt=""
             fill
-            className="object-cover blur-[3px]"
-            priority
+            className="object-cover"
             sizes="100vw"
             aria-hidden
           />
-        </div>
-        <div className="absolute inset-0 bg-pa-bg/70 backdrop-blur-md" />
-        <div className="absolute inset-0 bg-gradient-to-r from-pa-bg/95 via-pa-bg/88 to-pa-bg/75" />
-        <div className="relative mx-auto max-w-6xl px-4 py-20 md:py-28">
-          <div className="max-w-2xl rounded-3xl border border-pa-border/50 bg-pa-card/85 p-8 shadow-pa-lg backdrop-blur-sm md:p-10">
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-pa-card px-3 py-1 text-xs font-medium text-pa-accent shadow-pa">
-              <Sparkles className="h-3.5 w-3.5" /> Residential construction marketplace
-            </p>
-            <h1 className="text-balance text-4xl font-bold tracking-tight text-pa-text md:text-5xl lg:text-6xl">
-              Find verified contractors, compare bids, source materials smarter
-            </h1>
-            <p className="mt-6 text-lg text-pa-text-sec md:text-xl">
-              Find verified residential contractors, compare bids, source materials smarter, and move your project into SiteProof when construction starts.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button size="lg" asChild>
-                <Link href="/register">Post your project <ArrowRight className="h-4 w-4" /></Link>
-              </Button>
-              <Button size="lg" variant="secondary" asChild>
-                <Link href="/for-contractors">I&apos;m a contractor</Link>
-              </Button>
-            </div>
-          </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-pa-bg via-pa-bg/40 to-pa-bg/10" />
         </div>
       </section>
 

@@ -29,29 +29,28 @@ export default function SiteProofPage() {
     <div className="min-h-screen bg-pa-bg">
       <MarketingNav />
 
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 scale-105">
-          <Image
-            src={SITEPROOF_HERO}
-            alt=""
-            fill
-            className="object-cover blur-[3px]"
-            priority
-            sizes="100vw"
-            aria-hidden
-          />
-        </div>
-        <div className="absolute inset-0 bg-pa-bg/70 backdrop-blur-md" />
-        <div className="absolute inset-0 bg-gradient-to-r from-pa-bg/95 via-pa-bg/88 to-pa-bg/75" />
-        <div className="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
-          <div className="max-w-2xl rounded-3xl border border-pa-border/50 bg-pa-card/85 p-8 shadow-pa-lg backdrop-blur-sm md:p-10">
-            <p className="mb-4 text-sm font-medium text-pa-accent">Sister product</p>
-            <h1 className="text-4xl font-bold tracking-tight text-pa-text md:text-5xl">
-              BidProof hands off to SiteProof
-            </h1>
-            <p className="mt-4 text-lg text-pa-text-sec">
-              BidProof is your friendly marketplace front door — find contractors, compare bids, and source materials. When construction starts, move into SiteProof for full project operations.
-            </p>
+      <section className="relative overflow-hidden bg-pa-bg">
+        <div className="grid lg:grid-cols-2">
+          <div className="relative z-10 flex items-center px-4 py-16 md:py-24 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="mb-4 text-sm font-medium text-pa-accent">Sister product</p>
+              <h1 className="text-4xl font-bold tracking-tight text-pa-text md:text-5xl">
+                BidProof hands off to SiteProof
+              </h1>
+              <p className="mt-4 text-lg text-pa-text-sec">
+                BidProof is your friendly marketplace front door — find contractors, compare bids, and source materials. When construction starts, move into SiteProof for full project operations.
+              </p>
+            </div>
+          </div>
+          <div className="relative hidden min-h-[360px] lg:block">
+            <Image
+              src={SITEPROOF_HERO}
+              alt="Active construction site"
+              fill
+              className="object-cover"
+              priority
+              sizes="50vw"
+            />
           </div>
         </div>
       </section>
