@@ -14,17 +14,20 @@ export interface NavItem {
 }
 
 import { DemoModeBanner } from "@/components/demo/demo-mode-banner";
+import { Avatar } from "@/components/ui/avatar";
 
 export function DashboardShell({
   children,
   navItems,
   roleLabel,
   userName,
+  userAvatarUrl,
 }: {
   children: React.ReactNode;
   navItems: NavItem[];
   roleLabel: string;
   userName: string;
+  userAvatarUrl?: string | null;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -67,7 +70,10 @@ export function DashboardShell({
           ))}
         </nav>
         <div className="absolute bottom-0 left-0 right-0 border-t border-pa-border p-3">
-          <p className="truncate px-3 text-xs text-pa-muted">{userName}</p>
+          <div className="flex items-center gap-2 px-2">
+            <Avatar name={userName} src={userAvatarUrl} kind="person" size="sm" />
+            <p className="truncate text-xs text-pa-muted">{userName}</p>
+          </div>
           <form action={signOutAction}>
             <Button type="submit" variant="ghost" size="sm" className="mt-1 w-full justify-start gap-2">
               <LogOut className="h-4 w-4" /> Sign out

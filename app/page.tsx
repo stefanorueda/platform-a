@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Hammer, Home, Package, Shield, Sparkles } from "lucide-react";
 import { MarketingNav, MarketingFooter } from "@/components/layout/marketing";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { HERO_IMAGE } from "@/lib/images";
 
 export default function HomePage() {
   return (
@@ -11,7 +13,15 @@ export default function HomePage() {
 
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-pa-accent-muted/40 via-pa-bg to-pa-warm-muted/30" />
+        <Image
+          src={HERO_IMAGE}
+          alt="Modern residential home renovation"
+          fill
+          className="object-cover"
+          priority
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-pa-bg/90 via-pa-bg/75 to-pa-accent-muted/40" />
         <div className="relative mx-auto max-w-6xl px-4 py-20 md:py-28">
           <div className="max-w-2xl">
             <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-pa-card px-3 py-1 text-xs font-medium text-pa-accent shadow-pa">

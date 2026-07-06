@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/states";
 import { getHomeownerProjects } from "@/server/actions/projects";
+import { projectCover } from "@/lib/images";
 import { formatCurrency, formatDate } from "@/lib/utils";
 
 export default async function HomeownerProjectsPage() {
@@ -23,6 +25,7 @@ export default async function HomeownerProjectsPage() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-pa-border text-left text-pa-text-sec">
+                <th className="p-4 font-medium w-16"></th>
                 <th className="p-4 font-medium">Title</th>
                 <th className="p-4 font-medium">Status</th>
                 <th className="p-4 font-medium">Budget</th>
@@ -33,6 +36,17 @@ export default async function HomeownerProjectsPage() {
             <tbody>
               {projects.map((p) => (
                 <tr key={p.id} className="border-b border-pa-border last:border-0">
+                  <td className="p-4">
+                    <div className="relative h-12 w-12 overflow-hidden rounded-lg">
+                      <Image
+                        src={projectCover(p)}
+                        alt=""
+                        fill
+                        className="object-cover"
+                        sizes="48px"
+                      />
+                    </div>
+                  </td>
                   <td className="p-4 font-medium">{p.title}</td>
                   <td className="p-4"><Badge>{p.status}</Badge></td>
                   <td className="p-4">{formatCurrency(p.budget_min)} – {formatCurrency(p.budget_max)}</td>

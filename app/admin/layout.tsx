@@ -22,7 +22,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const { profile } = await requireRole(["admin", "siteproof_sales_admin"]);
 
   return (
-    <DashboardShell navItems={NAV} roleLabel="Admin" userName={profile.full_name}>
+    <DashboardShell navItems={NAV} roleLabel="Admin" userName={profile.full_name} userAvatarUrl={profile.avatar_url}>
       {children}
     </DashboardShell>
   );

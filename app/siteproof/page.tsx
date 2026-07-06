@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ClipboardCheck, FileText, HardHat, Shield } from "lucide-react";
 import { MarketingNav, MarketingFooter } from "@/components/layout/marketing";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { SITEPROOF_FIELD, SITEPROOF_HERO, SITEPROOF_INSPECTION } from "@/lib/images";
 
 const HANDOFF_STEPS = [
   {
@@ -28,7 +30,15 @@ export default function SiteProofPage() {
       <MarketingNav />
 
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-pa-accent-muted/30 via-pa-bg to-pa-surface-0" />
+        <Image
+          src={SITEPROOF_HERO}
+          alt="Active construction site"
+          fill
+          className="object-cover"
+          priority
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-pa-bg/90 via-pa-bg/70 to-pa-accent-muted/30" />
         <div className="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
           <div className="max-w-2xl">
             <p className="mb-4 text-sm font-medium text-pa-accent">Sister product</p>
@@ -49,11 +59,20 @@ export default function SiteProofPage() {
         </p>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {[
-            { title: "Inspections", desc: "Schedule, track, and document inspections with photo evidence and sign-offs." },
-            { title: "Daily reports", desc: "Capture weather, crew, progress, and issues from the field in real time." },
-            { title: "Project operations", desc: "Punch lists, change orders, and full visibility for owners and project teams." },
+            { title: "Inspections", desc: "Schedule, track, and document inspections with photo evidence and sign-offs.", image: SITEPROOF_INSPECTION },
+            { title: "Daily reports", desc: "Capture weather, crew, progress, and issues from the field in real time.", image: SITEPROOF_FIELD },
+            { title: "Project operations", desc: "Punch lists, change orders, and full visibility for owners and project teams.", image: SITEPROOF_HERO },
           ].map((item) => (
-            <Card key={item.title}>
+            <Card key={item.title} className="overflow-hidden">
+              <div className="relative aspect-[16/10] w-full">
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                />
+              </div>
               <CardHeader>
                 <Shield className="h-6 w-6 text-pa-accent" />
                 <CardTitle className="text-base">{item.title}</CardTitle>

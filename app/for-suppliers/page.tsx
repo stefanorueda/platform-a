@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Package } from "lucide-react";
 import { MarketingNav, MarketingFooter } from "@/components/layout/marketing";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { FOR_SUPPLIERS_HERO } from "@/lib/images";
 
 export default function ForSuppliersPage() {
   return (
@@ -10,7 +12,8 @@ export default function ForSuppliersPage() {
       <MarketingNav />
 
       <section className="mx-auto max-w-6xl px-4 py-16 md:py-24">
-        <div className="max-w-2xl">
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div className="max-w-2xl">
           <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-pa-card px-3 py-1 text-xs font-medium text-pa-info shadow-pa">
             <Package className="h-3.5 w-3.5" /> For suppliers
           </p>
@@ -25,6 +28,17 @@ export default function ForSuppliersPage() {
               Join as a supplier <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-pa-lg">
+            <Image
+              src={FOR_SUPPLIERS_HERO}
+              alt="Construction materials warehouse"
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              priority
+            />
+          </div>
         </div>
       </section>
 

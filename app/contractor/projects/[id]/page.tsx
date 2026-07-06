@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PhotoGallery } from "@/components/ui/photo-gallery";
 import { getProjectById } from "@/server/actions/projects";
+import { projectGallery } from "@/lib/images";
 import { formatCurrency, formatDate } from "@/lib/utils";
 
 export default async function ContractorProjectDetailPage({ params }: { params: { id: string } }) {
@@ -18,6 +20,8 @@ export default async function ContractorProjectDetailPage({ params }: { params: 
         </div>
         <Button asChild><Link href={`/contractor/bids/new?project=${params.id}`}>Create bid</Link></Button>
       </div>
+      <PhotoGallery images={projectGallery(project)} alt={project.title} />
+
       <Card>
         <CardHeader><CardTitle>Project details</CardTitle></CardHeader>
         <CardContent className="space-y-3 text-sm text-pa-text-sec">

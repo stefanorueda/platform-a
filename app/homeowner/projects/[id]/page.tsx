@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PhotoGallery } from "@/components/ui/photo-gallery";
 import { getProjectById, getProjectBids } from "@/server/actions/projects";
+import { projectGallery } from "@/lib/images";
 import { formatCurrency, formatDate } from "@/lib/utils";
 
 export default async function ProjectDetailPage({ params }: { params: { id: string } }) {
@@ -31,6 +33,8 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
           )}
         </div>
       </div>
+
+      <PhotoGallery images={projectGallery(project)} alt={project.title} />
 
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">

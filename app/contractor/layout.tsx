@@ -21,7 +21,7 @@ export default async function ContractorLayout({ children }: { children: React.R
   if (needsOnboarding(profile)) redirect("/onboarding");
 
   return (
-    <DashboardShell navItems={NAV} roleLabel="Contractor" userName={profile.full_name}>
+    <DashboardShell navItems={NAV} roleLabel="Contractor" userName={profile.full_name} userAvatarUrl={profile.avatar_url}>
       {children}
     </DashboardShell>
   );

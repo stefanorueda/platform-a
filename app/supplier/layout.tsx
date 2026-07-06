@@ -18,7 +18,7 @@ export default async function SupplierLayout({ children }: { children: React.Rea
   if (needsOnboarding(profile)) redirect("/onboarding");
 
   return (
-    <DashboardShell navItems={NAV} roleLabel="Supplier" userName={profile.full_name}>
+    <DashboardShell navItems={NAV} roleLabel="Supplier" userName={profile.full_name} userAvatarUrl={profile.avatar_url}>
       {children}
     </DashboardShell>
   );

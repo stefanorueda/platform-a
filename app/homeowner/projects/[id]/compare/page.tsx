@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Avatar } from "@/components/ui/avatar";
 import { getProjectById, getProjectBids } from "@/server/actions/projects";
 import { formatCurrency } from "@/lib/utils";
 import { BidComparisonAi } from "@/components/forms/bid-comparison-ai";
@@ -36,7 +37,17 @@ export default async function CompareBidsPage({ params }: { params: { id: string
           <tbody>
             {bids.map((bid) => (
               <tr key={bid.id} className="border-b border-pa-border align-top">
-                <td className="p-3 font-medium">{bid.profiles?.full_name ?? "Contractor"}</td>
+                <td className="p-3 font-medium">
+                  <div className="flex items-center gap-2">
+                    <Avatar
+                      name={bid.profiles?.full_name ?? "Contractor"}
+                      src={bid.profiles?.avatar_url}
+                      kind="company"
+                      size="sm"
+                    />
+                    {bid.profiles?.full_name ?? "Contractor"}
+                  </div>
+                </td>
                 <td className="p-3">{formatCurrency(bid.total_price)}</td>
                 <td className="p-3">{bid.timeline_days} days</td>
                 <td className="p-3 max-w-xs truncate">{bid.warranty ?? "—"}</td>

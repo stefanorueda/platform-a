@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Plus, FolderOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -5,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/states";
 import { getHomeownerProjects } from "@/server/actions/projects";
+import { projectCover } from "@/lib/images";
 import { formatCurrency, formatDate } from "@/lib/utils";
 
 export default async function HomeownerDashboardPage() {
@@ -34,7 +36,16 @@ export default async function HomeownerDashboardPage() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {active.slice(0, 6).map((project) => (
             <Link key={project.id} href={`/homeowner/projects/${project.id}`}>
-              <Card className="h-full transition-shadow hover:shadow-pa-lg">
+              <Card className="h-full overflow-hidden transition-shadow hover:shadow-pa-lg">
+                <div className="relative aspect-[16/9] w-full">
+                  <Image
+                    src={projectCover(project)}
+                    alt={project.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  />
+                </div>
                 <CardHeader className="pb-2">
                   <div className="flex items-start justify-between gap-2">
                     <CardTitle className="text-base line-clamp-1">{project.title}</CardTitle>

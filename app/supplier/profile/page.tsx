@@ -1,6 +1,7 @@
 import { requireRole } from "@/lib/auth/server";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Avatar } from "@/components/ui/avatar";
 import { getSupplierProfile } from "@/server/actions/procurement";
 
 export default async function SupplierProfilePage() {
@@ -11,8 +12,16 @@ export default async function SupplierProfilePage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Company profile</h1>
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle>{supplierProfile?.company_name ?? profile.full_name}</CardTitle>
+        <CardHeader className="flex flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <Avatar
+              name={supplierProfile?.company_name ?? profile.full_name}
+              src={profile.avatar_url}
+              kind="company"
+              size="xl"
+            />
+            <CardTitle>{supplierProfile?.company_name ?? profile.full_name}</CardTitle>
+          </div>
           <Badge variant={supplierProfile?.verification_status === "verified" ? "success" : "default"}>
             {supplierProfile?.verification_status ?? "unverified"}
           </Badge>

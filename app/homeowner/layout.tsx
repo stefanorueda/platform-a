@@ -14,7 +14,7 @@ export default async function HomeownerLayout({ children }: { children: React.Re
   if (needsOnboarding(profile)) redirect("/onboarding");
 
   return (
-    <DashboardShell navItems={NAV} roleLabel="Homeowner" userName={profile.full_name}>
+    <DashboardShell navItems={NAV} roleLabel="Homeowner" userName={profile.full_name} userAvatarUrl={profile.avatar_url}>
       {children}
     </DashboardShell>
   );

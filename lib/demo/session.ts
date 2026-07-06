@@ -2,6 +2,7 @@ import "server-only";
 
 import { cookies } from "next/headers";
 import { DEMO_COOKIE, DEMO_USERS, isDemoMode } from "@/lib/demo/config";
+import { avatarImageUrl } from "@/lib/images";
 import type { Profile, UserRole } from "@/types/domain";
 
 export type DemoRole = keyof typeof DEMO_USERS;
@@ -16,12 +17,13 @@ export async function getDemoRole(): Promise<DemoRole | null> {
 
 export function demoProfile(role: DemoRole): Profile {
   const user = DEMO_USERS[role];
+  const avatarKind = role === "homeowner" || role === "admin" ? "person" : "company";
   return {
     id: user.id,
     email: user.email,
     full_name: user.full_name,
     phone: "+1 (512) 555-0100",
-    avatar_url: null,
+    avatar_url: avatarImageUrl(user.full_name, avatarKind),
     role: user.role as UserRole,
     onboarding_status: "completed",
     onboarding_step: null,

@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { MapPin, Package, Star, Truck } from "lucide-react";
+import { MapPin, Star, Truck } from "lucide-react";
 import { MarketingNav, MarketingFooter } from "@/components/layout/marketing";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Avatar } from "@/components/ui/avatar";
 import { getDirectorySuppliers } from "@/server/actions/procurement";
 
 export default async function SuppliersPage() {
@@ -31,7 +32,7 @@ export default async function SuppliersPage() {
               <Card key={supplier.id}>
                 <CardHeader>
                   <div className="flex items-center justify-between">
-                    <Package className="h-8 w-8 text-pa-info" />
+                    <Avatar name={supplier.company_name} kind="company" size="lg" />
                     <Badge variant={supplier.verification_status === "verified" ? "success" : "default"}>
                       {supplier.verification_status}
                     </Badge>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Avatar } from "@/components/ui/avatar";
 import { getProjectById } from "@/server/actions/projects";
 import { getBidById } from "@/server/actions/procurement";
 import { awardBid } from "@/server/actions/bids";
@@ -48,7 +49,15 @@ export default async function AwardPage({
       <h1 className="text-2xl font-bold">Confirm award</h1>
       <Card>
         <CardHeader>
-          <CardTitle>{bid.profiles?.full_name}</CardTitle>
+          <div className="flex items-center gap-4">
+            <Avatar
+              name={bid.profiles?.full_name ?? "Contractor"}
+              src={bid.profiles?.avatar_url}
+              kind="company"
+              size="lg"
+            />
+            <CardTitle>{bid.profiles?.full_name}</CardTitle>
+          </div>
         </CardHeader>
         <CardContent className="space-y-4 text-sm">
           <div className="grid grid-cols-2 gap-4">

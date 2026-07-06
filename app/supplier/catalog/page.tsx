@@ -1,6 +1,8 @@
+import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/states";
 import { getSupplierCatalog } from "@/server/actions/procurement";
+import { catalogImage } from "@/lib/images";
 import { formatCurrency } from "@/lib/utils";
 
 export default async function SupplierCatalogPage() {
@@ -19,6 +21,7 @@ export default async function SupplierCatalogPage() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b text-left text-pa-text-sec">
+                <th className="p-4 w-16"></th>
                 <th className="p-4">SKU</th>
                 <th className="p-4">Item</th>
                 <th className="p-4">Category</th>
@@ -30,6 +33,17 @@ export default async function SupplierCatalogPage() {
             <tbody>
               {items.map((item) => (
                 <tr key={item.id} className="border-b border-pa-border">
+                  <td className="p-4">
+                    <div className="relative h-12 w-12 overflow-hidden rounded-lg">
+                      <Image
+                        src={catalogImage(item)}
+                        alt={item.item_name}
+                        fill
+                        className="object-cover"
+                        sizes="48px"
+                      />
+                    </div>
+                  </td>
                   <td className="p-4 font-mono">{item.sku}</td>
                   <td className="p-4">
                     <p className="font-medium">{item.item_name}</p>

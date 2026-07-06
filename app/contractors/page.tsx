@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Hammer, MapPin, Star } from "lucide-react";
+import { MapPin, Star } from "lucide-react";
 import { MarketingNav, MarketingFooter } from "@/components/layout/marketing";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Avatar } from "@/components/ui/avatar";
 import { getDirectoryContractors } from "@/server/actions/procurement";
 
 export default async function ContractorsPage() {
@@ -31,7 +32,7 @@ export default async function ContractorsPage() {
               <Card key={contractor.id}>
                 <CardHeader>
                   <div className="flex items-center justify-between">
-                    <Hammer className="h-8 w-8 text-pa-warm" />
+                    <Avatar name={contractor.company_name} kind="company" size="lg" />
                     <Badge variant={contractor.verification_status === "verified" ? "success" : "default"}>
                       {contractor.verification_status}
                     </Badge>
